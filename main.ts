@@ -8,9 +8,9 @@ const n = s.length;
 
 // Character-class flags: 1 = key body, 2 = email local, 4 = email domain, 8 = letter.
 const cls = new Uint8Array(128);
-for (let c = 48; c <= 57; c++) cls[c] = 7;
-for (let c = 65; c <= 90; c++) cls[c] = 15;
-for (let c = 97; c <= 122; c++) cls[c] = 15;
+cls.fill(7, 48, 58); // 0-9
+cls.fill(15, 65, 91); // A-Z
+cls.fill(15, 97, 123); // a-z
 cls[95] = 3; // _
 cls[45] = 7; // -
 cls[46] = 6; // .
@@ -114,5 +114,5 @@ if (kStart.length || eStart.length) {
 // Pass 3: card numbers.
 out = out.replace(/\b(?:\d{4}[- ]?){3}\d{4}\b/g, '[CARD]');
 
-writeFileSync(outDir + '/' + name.slice(0, name.length - 3) + '.out', out, 'latin1');
+writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', out, 'latin1');
 process.exit(0);
